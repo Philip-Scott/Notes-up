@@ -14,6 +14,11 @@ asresources = gnome.compile_resources(
     c_name: 'as'
 )
 
+dep_libmarkdown = dependency('libmarkdown', version : '>= 3.0.0')
+if dep_libmarkdown.found()
+  add_project_arguments('-D', 'MARKDOWN3', language: 'vala')
+endif
+
 subdir('src')
 
 executable(

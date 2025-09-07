@@ -50,8 +50,11 @@ namespace Markdown
 		[CCode (cname = "mkd_in")]
 		public Document.from_in (GLib.FileStream file, DocumentFlags flags);
 		[CCode (cname = "mkd_string")]
+#if MARKDOWN3
+		public Document.from_string (uint8[] doc, DocumentFlags * flags);
+#else
 		public Document.from_string (uint8[] doc, DocumentFlags flags);
-
+#endif
 		[CCode (cname = "gfm_in")]
 		public Document.from_gfm_in (GLib.FileStream file, DocumentFlags flags);
 		[CCode (cname = "gfm_string")]
@@ -59,7 +62,11 @@ namespace Markdown
 
 		public void basename (string @base);
 
+#if MARKDOWN3
+		public bool compile (DocumentFlags * flags);
+#else
 		public bool compile (DocumentFlags flags);
+#endif
 		public void cleanup ();
 
 		public int dump (GLib.FileStream file, DocumentFlags flags, string title);
