@@ -225,10 +225,16 @@ public class ENotes.Viewer : WebKit.WebView {
 
     private string process (string raw_mk) {
         string processed_mk;
+        //Extra Footnote + Autolink + ``` code + Extra def lists + keep style + LaTeX
+        int flags = 0x00200000 + 0x00004000 + 0x02000000 + 0x01000000 + 0x00400000 + 0x40000000;
         process_frontmatter (raw_mk, out processed_mk);
-                                                        //Extra Footnote + Autolink + ``` code + Extra def lists + keep style + LaTeX
-        var mkd = new Markdown.Document.from_string (processed_mk.data, 0x00200000 + 0x00004000 + 0x02000000 + 0x01000000 + 0x00400000 + 0x40000000);
-        mkd.compile (0x00200000 + 0x00004000 + 0x02000000 + 0x01000000 + 0x00400000 + 0x40000000);
+#if MARKDOWN3
+        var mkd = new Markdown.Document.from_string (processed_mk.data, &flags);
+        mkd.compile (&flags);
+#else
+        var mkd = new Markdown.Document.from_string (flags);
+        mkd.compile (flags);
+#endif
 
         string result;
         mkd.document (out result);
